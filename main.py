@@ -24,7 +24,7 @@ def validate(text):
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("excuse is %d chars, gate is 1-%d"
                          % (len(text), MAX_CHARS))
-    if "\n" in text:
+    if "\n" in text or "\r" in text:
         raise ValueError("excuse must be one line")
     text.encode("utf-8")  # raises if not encodable
     return text
